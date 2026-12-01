@@ -4,30 +4,42 @@
       "stage": "extraction",
       "model": "ollama/llama3.2",
       "prompt_version": "v1",
-      "samples": 5,
-      "schema_valid_rate": 100.0,
-      "skill_recall_nonempty_rate": 100.0,
-      "avg_latency_ms": 13129.9,
-      "cost_usd": 0.0
+      "samples": 20,
+      "schema_valid_pct": 100.0,
+      "title_acc_pct": 100.0,
+      "company_acc_pct": 95.0,
+      "deadline_acc_pct": 85.0,
+      "skills_f1": 0.499,
+      "avg_warm_latency_ms": 10450.9,
+      "cost_per_100_usd": 0.0
     },
     {
       "stage": "extraction",
       "model": "ollama/llama3.2",
       "prompt_version": "v2",
-      "samples": 5,
-      "schema_valid_rate": 100.0,
-      "skill_recall_nonempty_rate": 100.0,
-      "avg_latency_ms": 2957.3,
-      "cost_usd": 0.0
+      "samples": 20,
+      "schema_valid_pct": 100.0,
+      "title_acc_pct": 100.0,
+      "company_acc_pct": 100.0,
+      "deadline_acc_pct": 100.0,
+      "skills_f1": 0.825,
+      "avg_warm_latency_ms": 2929.5,
+      "cost_per_100_usd": 0.0
     }
   ],
   "matching_benchmark": {
     "stage": "matching",
     "model": "ollama/llama3.2",
-    "samples_evaluated": 5,
-    "avg_match_score": 0.0,
-    "resume_skill_grounding_precision_pct": 100.0,
-    "avg_latency_ms": 7391.4,
-    "cost_usd": 0.0
+    "samples_evaluated": 14,
+    "tier_counts": {
+      "high": 4,
+      "moderate": 5,
+      "low": 5
+    },
+    "avg_score_high_fit": 60.0,
+    "avg_score_other": 2.0,
+    "top3_rank_overlap_pct": 66.7,
+    "avg_warm_latency_ms": 14463.2,
+    "cost_per_100_usd": 0.0
   }
 }

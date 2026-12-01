@@ -2,8 +2,9 @@
   {
     "posting_id": 1,
     "external_url": "https://remotive.com/remote-jobs/customer-service/produktspezialist-in-german-speaking-2091212",
-    "expected_has_title": true,
-    "expected_has_company": true,
+    "expected_title": "Produktspezialist:in (German-speaking)",
+    "expected_company": "Creative Force",
+    "expected_deadline": "Not specified",
     "reference_skills": [
       "SaaS",
       "German",
@@ -16,13 +17,14 @@
       "dev console",
       "database queries"
     ],
-    "human_fit_label": "moderate"
+    "human_fit_label": "low"
   },
   {
     "posting_id": 2,
     "external_url": "https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179",
-    "expected_has_title": true,
-    "expected_has_company": true,
+    "expected_title": "WordPress Theme & Plugin Developer",
+    "expected_company": "Steward Web Development",
+    "expected_deadline": "Not specified",
     "reference_skills": [
       "WordPress",
       "Custom theme development",
@@ -41,8 +43,9 @@
   {
     "posting_id": 3,
     "external_url": "https://remotive.com/remote-jobs/all-others/content-reviewer-united-states-2091177",
-    "expected_has_title": true,
-    "expected_has_company": true,
+    "expected_title": "Content Reviewer - United States",
+    "expected_company": "TELUS Digital",
+    "expected_deadline": "Not specified",
     "reference_skills": [
       "English",
       "Gmail",
@@ -51,13 +54,14 @@
       "Fact-checking",
       "Research methodology"
     ],
-    "human_fit_label": "moderate"
+    "human_fit_label": "low"
   },
   {
     "posting_id": 4,
     "external_url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
-    "expected_has_title": true,
-    "expected_has_company": true,
+    "expected_title": "Tech Lead Full-Stack Rails Engineer",
+    "expected_company": "Mitre Media",
+    "expected_deadline": "Not specified",
     "reference_skills": [
       "Ruby",
       "Ruby on Rails",
@@ -77,16 +81,259 @@
   {
     "posting_id": 5,
     "external_url": "https://remotive.com/remote-jobs/marketing/content-creator-youtube-2091173",
-    "expected_has_title": true,
-    "expected_has_company": true,
+    "expected_title": "Content Creator - YouTube",
+    "expected_company": "Metics Media",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "YouTube",
+      "Video Editing",
+      "Content Creation"
+    ],
+    "human_fit_label": "low"
+  },
+  {
+    "posting_id": 6,
+    "external_url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+    "expected_title": "Remote Office Assistant",
+    "expected_company": "Coalition Technologies",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "Administration",
+      "Communication",
+      "Scheduling"
+    ],
+    "human_fit_label": "low"
+  },
+  {
+    "posting_id": 7,
+    "external_url": "https://remotive.com/remote-jobs/data/senior-data-engineer-2091137",
+    "expected_title": "Senior Data Engineer",
+    "expected_company": "Lemon.io",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "Apache Airflow",
+      "Snowflake",
+      "Python",
+      "SQL",
+      "AWS",
+      "GCP",
+      "Microsoft Azure"
+    ],
+    "human_fit_label": "high"
+  },
+  {
+    "posting_id": 8,
+    "external_url": "https://remotive.com/remote-jobs/customer-service/customer-service-representative-2091171",
+    "expected_title": "Customer Service Representative",
+    "expected_company": "ShyftOff",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "Customer Service",
+      "Communication"
+    ],
+    "human_fit_label": "low"
+  },
+  {
+    "posting_id": 9,
+    "external_url": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091136",
+    "expected_title": "Senior React Full-stack Developer",
+    "expected_company": "Lemon.io",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "React.js",
+      "Python",
+      "AWS",
+      "GCP",
+      "Azure",
+      "JavaScript",
+      "TypeScript",
+      "SQL",
+      "Docker",
+      "PostgreSQL"
+    ],
+    "human_fit_label": "high"
+  },
+  {
+    "posting_id": 10,
+    "external_url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
+    "expected_title": "Inside Sales Contractor",
+    "expected_company": "Credit Wellness, LLC",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "SLACK",
+      "CRM software",
+      "Google Sheets"
+    ],
+    "human_fit_label": "low"
+  },
+  {
+    "posting_id": 11,
+    "external_url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+    "expected_title": "Tier III Service Desk Engineer",
+    "expected_company": "Unio Digital",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "HaloPSA",
+      "Hudu",
+      "Intune",
+      "Immybot",
+      "Meraki",
+      "Microsoft 365",
+      "Rhombus",
+      "Avigilon",
+      "Cisco",
+      "A+",
+      "Network+",
+      "Microsoft",
+      "Azure AD",
+      "Active Directory"
+    ],
+    "human_fit_label": "moderate"
+  },
+  {
+    "posting_id": 12,
+    "external_url": "https://remotive.com/remote-jobs/customer-service/us-remote-patient-care-advocate-customer-service-2091168",
+    "expected_title": "US Remote Patient Care Advocate (Customer Service)",
+    "expected_company": "VXI Global Solutions",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "Customer Service",
+      "Healthcare",
+      "Insurance",
+      "Communication Skills",
+      "Tech-Savvy",
+      "Self-motivation",
+      "Adaptability"
+    ],
+    "human_fit_label": "low"
+  },
+  {
+    "posting_id": 13,
+    "external_url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
+    "expected_title": "Freelance Writer",
+    "expected_company": "IAPWE",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "Microsoft Word",
+      "Open Office",
+      "Reliable internet connection"
+    ],
+    "human_fit_label": "low"
+  },
+  {
+    "posting_id": 14,
+    "external_url": "https://remotive.com/remote-jobs/all-others/content-reviewer-united-states-2091166",
+    "expected_title": "Content Reviewer - United States",
+    "expected_company": "TELUS Digital",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "English",
+      "Gmail",
+      "Social media",
+      "Web browsers",
+      "Android",
+      "iOS",
+      "Broadband internet"
+    ],
+    "human_fit_label": "low"
+  },
+  {
+    "posting_id": 15,
+    "external_url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+    "expected_title": "Freelance Copywriter",
+    "expected_company": "Coalition Technologies",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "English writing",
+      "SEO writing",
+      "Grammar",
+      "Editing",
+      "Proofreading",
+      "Research",
+      "Content creation",
+      "Digital marketing",
+      "PR",
+      "Advertising",
+      "Marketing"
+    ],
+    "human_fit_label": "low"
+  },
+  {
+    "posting_id": 16,
+    "external_url": "https://www.python.org/jobs/8228/",
+    "expected_title": "Software Developer Intern (Python / Full-Stack)",
+    "expected_company": "Nestack Technologies Pvt Ltd",
+    "expected_deadline": "Not specified",
     "reference_skills": [
       "Python",
+      "JS/TS",
+      "SQL",
+      "Docker",
+      "React",
+      "PostgreSQL"
+    ],
+    "human_fit_label": "high"
+  },
+  {
+    "posting_id": 17,
+    "external_url": "https://www.python.org/jobs/location/hyderabad-telangana-india/",
+    "expected_title": "Software Developer Intern (Python / Full-Stack)",
+    "expected_company": "Nestack Technologies Pvt Ltd",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "Python",
+      "Full-Stack"
+    ],
+    "human_fit_label": "moderate"
+  },
+  {
+    "posting_id": 18,
+    "external_url": "https://www.python.org/jobs/8219/",
+    "expected_title": "Senior Image Analysis Software Engineer",
+    "expected_company": "Nick Gilbert Neurofibromatosis Research Institute (NGNRI)",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "Python",
+      "PyTorch",
+      "Deep Learning",
+      "Image Analysis",
+      "Docker",
+      "Version Control",
+      "Collaborative Software Development"
+    ],
+    "human_fit_label": "moderate"
+  },
+  {
+    "posting_id": 19,
+    "external_url": "https://www.python.org/jobs/location/detroit-michigan-usa/",
+    "expected_title": "Senior Image Analysis Software Engineer",
+    "expected_company": "Nick Gilbert Neurofibromatosis Research Institute",
+    "expected_deadline": "19 November 2026",
+    "reference_skills": [
+      "Image Processing",
+      "Machine Learning",
+      "Numeric processing"
+    ],
+    "human_fit_label": "moderate"
+  },
+  {
+    "posting_id": 20,
+    "external_url": "https://www.python.org/jobs/8213/",
+    "expected_title": "Internet Measurement Researcher (Censorship & Proxies)",
+    "expected_company": "TGScope",
+    "expected_deadline": "Not specified",
+    "reference_skills": [
+      "Python",
+      "asyncio",
+      "aiohttp",
+      "asyncpg",
+      "cryptography",
+      "MTProto",
       "FastAPI",
       "PostgreSQL",
       "Docker",
-      "React",
-      "SQL"
+      "Cloudflare Workers"
     ],
-    "human_fit_label": "moderate"
+    "human_fit_label": "high"
   }
 ]

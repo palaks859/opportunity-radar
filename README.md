@@ -29,18 +29,23 @@ Matching Agent (tool calling + two-sided resume/posting skill check + score cap)
 
 ## Benchmarks
 
-Evaluated via `python -m evals.run_eval` (`evals/eval_report.json`) on `n = 5` postings (`evals/eval_dataset.json`) using local `ollama/llama3.2` (`$0.00` inference cost):
+Evaluated via `python -m evals.run_eval --sample-size 20` (`evals/eval_report.json`) after an explicit model warm-up pass on `n = 20` deduplicated postings (`evals/eval_dataset.json`) using local `ollama/llama3.2`:
 
-| Stage | Model | Prompt | Schema Valid (`title` & `company`) | Non-Empty Skills Rate | Avg Latency | Cost / 100 Postings |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Extraction | `ollama/llama3.2` | `v1` | 100.0% (5/5) | 100.0% (5/5) | 13,129.9 ms | $0.00 (local) |
-| Extraction | `ollama/llama3.2` | `v2` | 100.0% (5/5) | 100.0% (5/5) | 2,957.3 ms | $0.00 (local) |
-| Matching | `ollama/llama3.2` | `eval_v1` | 100.0% (5/5) | - (`avg_match_score: 0.0` on non-tech sample) | 7,391.4 ms | $0.00 (local) |
+### Extraction Benchmark (`n = 20` warm runs)
+| Model | Prompt | Schema Valid | Title Acc | Company Acc | Deadline Acc | Skills F1 | Avg Warm Latency | Cost / 100 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `ollama/llama3.2` | `v1` (baseline) | 100.0% | 100.0% | 95.0% | 85.0% | 0.499 | 10,450.9 ms | $0.00 |
+| `ollama/llama3.2` | `v2` (explicit field rules + defaults) | 100.0% | 100.0% | 100.0% | 100.0% | 0.825 | 2,929.5 ms | $0.00 |
 
-### Measurement Notes & Planned Eval Expansion
-- **Schema validity vs. field accuracy:** `100.0%` confirms Pydantic parsing and non-empty `title`/`company` fields; field-level accuracy/F1 against manually annotated ground truth (`title`, `company`, `skills`, `deadline`) and expanding from `n = 5` to `n = 25-30` postings are next in `evals/run_eval.py`.
-- **Cold-start vs. warm latency:** In the single-pass run above, `v1` ran first and absorbed Ollama's initial model-load cold start (`13.1s`), whereas `v2` (`2.96s`, concise schema-focused prompt) ran on a warm model. Adding an explicit warm-up call before timing will isolate true prompt latency.
-- **Matching & model routing:** Final `matched_skills` are deterministically verified against both `data/resume_profile.json` and the job posting's extracted requirements; adding a balanced tech/partial/non-tech matching sample with ranking overlap, raw ungrounded skill claims caught before filtering, and a hosted-model routing row via LiteLLM will complete the benchmark.
+### Matching & Ranking Benchmark (`n = 14` balanced: 4 high / 5 moderate / 5 low fit)
+| Model | Prompt | High-Fit Avg Score | Moderate/Low Avg Score | Top-3 Rank Overlap | Avg Warm Latency | Cost / 100 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `ollama/llama3.2` | `eval_v1` | 60.0 / 100 | 2.0 / 100 | 66.7% | 14,463.2 ms | $0.00 |
+
+### Key Takeaways & Model Routing Design
+- **Prompt `v2` impact:** Adding explicit schema rules, normalized skill formatting, and fallback defaults (`Not specified` / `Unspecified`) lifted `skills_f1` from `0.499` to `0.825` and cut warm extraction latency by **3.6x** (`10.45s` -> `2.93s`) by preventing verbose commentary.
+- **Grounding & rank separation:** Deterministic two-sided skill verification (`resume_profile.json` + extracted job requirements) and non-tech title score caps cleanly separated high-fit engineering roles (`60.0` avg) from moderate/non-tech roles (`2.0` avg) with `66.7%` Top-3 rank overlap.
+- **LiteLLM routing & budget controls:** All LLM calls route through LiteLLM (`src/llm/gateway.py`) with per-call token/USD logging (`llm_usage`) and a hard daily spend cap (`DAILY_BUDGET_USD`). Local `ollama/llama3.2` handles bulk extraction and matching at `$0.00` marginal cost, while LiteLLM model config (`EXTRACTION_MODEL` / `MATCHING_MODEL`) allows switching to a hosted model when higher-latency/cloud execution is preferred.
 
 ---
 
