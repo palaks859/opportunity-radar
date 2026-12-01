@@ -1,0 +1,51 @@
+{
+  "name": "Palak Soni",
+  "education": "B.Tech Computer Science & Engineering, VIT Bhopal University (2023-2027)",
+  "experience": [
+    {
+      "role": "Intern",
+      "organization": "MPOnline",
+      "highlights": [
+        "Built and evaluated Credit Risk Assessment ML models",
+        "Worked with Python, scikit-learn, and deployment workflows on Render"
+      ]
+    }
+  ],
+  "projects": [
+    "DeployPilot (TaskFlow): Multi-stage Docker builds, Nginx, FastAPI, PostgreSQL, Redis, Docker Compose, GitHub Actions CI with Trivy security scanning",
+    "Credit Risk Assessment: Machine learning classification pipeline with precision, recall, F1, and ROC-AUC evaluation",
+    "Anomaly Detection Ensemble: Random Forest, Isolation Forest, and Local Outlier Factor (LOF) ensemble on synthetic data",
+    "DocuMind & Delivery Tracker: REST API services built with Spring Boot and FastAPI",
+    "SigmaGPT: Full-stack AI web application backed by MongoDB Atlas",
+    "EmployeeDB: Java JDBC console application with SQL CRUD and payslip generation"
+  ],
+  "skills": [
+    "Python",
+    "Python 3",
+    "Java",
+    "JavaScript",
+    "TypeScript",
+    "FastAPI",
+    "Spring Boot",
+    "Node.js",
+    "SQL",
+    "PostgreSQL",
+    "JDBC",
+    "MongoDB",
+    "Redis",
+    "Docker",
+    "Docker Compose",
+    "Nginx",
+    "Git",
+    "GitHub Actions",
+    "REST APIs",
+    "scikit-learn",
+    "Machine Learning",
+    "AWS",
+    "Playwright",
+    "Celery",
+    "LiteLLM",
+    "Ollama",
+    "MCP"
+  ]
+}

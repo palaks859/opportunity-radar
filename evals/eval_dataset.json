@@ -1,0 +1,92 @@
+[
+  {
+    "posting_id": 1,
+    "external_url": "https://remotive.com/remote-jobs/customer-service/produktspezialist-in-german-speaking-2091212",
+    "expected_has_title": true,
+    "expected_has_company": true,
+    "reference_skills": [
+      "SaaS",
+      "German",
+      "HTML",
+      "CSS",
+      "JS",
+      "API",
+      "integrations",
+      "staging vs production",
+      "dev console",
+      "database queries"
+    ],
+    "human_fit_label": "moderate"
+  },
+  {
+    "posting_id": 2,
+    "external_url": "https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179",
+    "expected_has_title": true,
+    "expected_has_company": true,
+    "reference_skills": [
+      "WordPress",
+      "Custom theme development",
+      "Custom plugin development",
+      "Front-end development",
+      "OOP",
+      "Code organization",
+      "SQL",
+      "Docker",
+      "React",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "human_fit_label": "moderate"
+  },
+  {
+    "posting_id": 3,
+    "external_url": "https://remotive.com/remote-jobs/all-others/content-reviewer-united-states-2091177",
+    "expected_has_title": true,
+    "expected_has_company": true,
+    "reference_skills": [
+      "English",
+      "Gmail",
+      "Web browsers",
+      "Critical thinking",
+      "Fact-checking",
+      "Research methodology"
+    ],
+    "human_fit_label": "moderate"
+  },
+  {
+    "posting_id": 4,
+    "external_url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
+    "expected_has_title": true,
+    "expected_has_company": true,
+    "reference_skills": [
+      "Ruby",
+      "Ruby on Rails",
+      "PostgreSQL",
+      "Docker",
+      "StimulusJS",
+      "JavaScript ES6",
+      "Tailwind CSS",
+      "HTML",
+      "HTTP",
+      "AI Integration",
+      "LLMs",
+      "NLP"
+    ],
+    "human_fit_label": "moderate"
+  },
+  {
+    "posting_id": 5,
+    "external_url": "https://remotive.com/remote-jobs/marketing/content-creator-youtube-2091173",
+    "expected_has_title": true,
+    "expected_has_company": true,
+    "reference_skills": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+      "React",
+      "SQL"
+    ],
+    "human_fit_label": "moderate"
+  }
+]
