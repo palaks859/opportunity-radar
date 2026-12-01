@@ -1,4 +1,4 @@
-# Opportunity Radar
+﻿# Opportunity Radar
 
 An end-to-end job and internship discovery pipeline built with **Python**, **FastAPI**, **PostgreSQL**, **Celery & Redis**, **Playwright**, **LiteLLM**, local **Ollama** (`llama3.2`), and a **Model Context Protocol (MCP)** server. It scrapes job and internship boards asynchronously, deduplicates records in PostgreSQL using SHA-256 content hashes, extracts structured fields via LiteLLM/Ollama, scores candidate fit with a tool-calling agent and deterministic two-sided skill verification, and exposes tools and results over MCP.
 
@@ -53,7 +53,7 @@ Evaluated via `python -m evals.run_eval` (`evals/eval_report.json`) on `n = 5` p
 
 ### Windows PowerShell
 ```powershell
-git clone [https://github.com/palaks859/opportunity-radar.git](https://github.com/palaks859/opportunity-radar.git)
+git clone https://github.com/palaks859/opportunity-radar.git
 cd opportunity-radar
 Copy-Item .env.example .env
 python -m venv .venv
@@ -69,7 +69,7 @@ pytest -v
 
 ### macOS / Linux
 ```bash
-git clone [https://github.com/palaks859/opportunity-radar.git](https://github.com/palaks859/opportunity-radar.git)
+git clone https://github.com/palaks859/opportunity-radar.git
 cd opportunity-radar
 cp .env.example .env
 python3 -m venv .venv
@@ -88,3 +88,4 @@ pytest -v
 ## How I Built This
 
 I defined the system architecture, PostgreSQL deduplication schema, budget guardrails, and evaluation criteria, and used AI coding assistants to accelerate boilerplate scaffolding across FastAPI, Celery, Playwright, and the MCP server. One concrete issue I caught during live testing was a non-technical role (*Remote Office Assistant*) scoring `80/100` because claimed skills were only checked against my resume rather than grounded in the job's requirements and title relevance. I updated `src/pipeline/matcher.py` to enforce two-sided skill grounding and cap scores for non-technical titles, then verified the fix with `pytest -v`.
+
