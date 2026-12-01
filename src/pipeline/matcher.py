@@ -31,20 +31,44 @@ def load_resume_profile() -> dict[str, Any]:
     return json.loads(RESUME_PATH.read_text(encoding="utf-8"))
 
 
-def verify_resume_skills(claimed_skills: list[str], resume: dict[str, Any]) -> list[str]:
-    """Deterministic guardrail: keep ONLY claimed skills actually grounded in the resume."""
+TECH_ROLE_KEYWORDS = (
+    "engineer", "developer", "intern", "software", "backend", "full-stack", "fullstack",
+    "data", "ml", "machine learning", "ai", "artificial intelligence", "python", "java",
+    "devops", "cloud", "sde", "swe", "platform", "api", "systems"
+)
+
+
+def verify_resume_skills(
+    claimed_skills: list[str],
+    resume: dict[str, Any],
+    posting_text: str | None = None,
+) -> list[str]:
+    """Deterministic guardrail: keep ONLY skills grounded in the resume (and in the posting if provided)."""
     resume_blob = json.dumps(resume).lower()
     resume_skill_set = {s.strip().lower() for s in resume.get("skills", [])}
+    posting_blob = posting_text.lower() if posting_text is not None else None
     verified: list[str] = []
     for skill in claimed_skills:
         s_clean = skill.strip()
         s_low = s_clean.lower()
         if not s_low:
             continue
-        if s_low in resume_skill_set or re.search(rf"\b{re.escape(s_low)}\b", resume_blob):
-            if s_clean not in verified:
-                verified.append(s_clean)
+        in_resume = s_low in resume_skill_set or bool(re.search(rf"\b{re.escape(s_low)}\b", resume_blob))
+        in_posting = True if posting_blob is None else bool(re.search(rf"\b{re.escape(s_low)}\b", posting_blob))
+        if in_resume and in_posting and s_clean not in verified:
+            verified.append(s_clean)
     return verified
+
+
+def apply_domain_score_guardrail(score: int, title: str, verified_skills: list[str]) -> int:
+    """Cap score when a role title lacks engineering/data/AI relevance or verified skill overlap."""
+    title_low = (title or "").lower()
+    is_tech_role = any(kw in title_low for kw in TECH_ROLE_KEYWORDS)
+    if not is_tech_role and len(verified_skills) == 0:
+        return min(score, 15)
+    if len(verified_skills) == 0:
+        return min(score, 35)
+    return score
 
 
 async def fetch_company_info(company_name: str) -> dict[str, str]:
@@ -254,7 +278,9 @@ async def match_posting(
 
     parsed = _extract_json_object(final_text)
     report = MatchReport.model_validate(parsed)
-    report.matched_skills = verify_resume_skills(report.matched_skills, resume)
+    posting_corpus = f"{json.dumps(extracted)}\n{posting.raw_text}"
+    report.matched_skills = verify_resume_skills(report.matched_skills, resume, posting_text=posting_corpus)
+    report.score = apply_domain_score_guardrail(report.score, str(extracted.get("title", "")), report.matched_skills)
     return report
 
 
