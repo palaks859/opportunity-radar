@@ -64,8 +64,8 @@ def apply_domain_score_guardrail(score: int, title: str, verified_skills: list[s
     """Cap score when a role title lacks engineering/data/AI relevance or verified skill overlap."""
     title_low = (title or "").lower()
     is_tech_role = any(kw in title_low for kw in TECH_ROLE_KEYWORDS)
-    if not is_tech_role and len(verified_skills) == 0:
-        return min(score, 15)
+    if not is_tech_role:
+        return min(score, 20)
     if len(verified_skills) == 0:
         return min(score, 35)
     return score
@@ -278,7 +278,7 @@ async def match_posting(
 
     parsed = _extract_json_object(final_text)
     report = MatchReport.model_validate(parsed)
-    posting_corpus = f"{json.dumps(extracted)}\n{posting.raw_text}"
+    posting_corpus = f"{extracted.get('title', '')} {' '.join(extracted.get('skills', []))}"
     report.matched_skills = verify_resume_skills(report.matched_skills, resume, posting_text=posting_corpus)
     report.score = apply_domain_score_guardrail(report.score, str(extracted.get("title", "")), report.matched_skills)
     return report
